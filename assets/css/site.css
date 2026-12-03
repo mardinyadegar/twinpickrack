@@ -381,6 +381,11 @@ section{ padding:76px 0; }
 }
 .partner-banner-tag::before{ content:""; width:8px; height:8px; background:var(--signal); }
 .partner-banner-copy p{ margin:0; color:#D5D8DC; font-size:.92rem; max-width:64ch; }
+/* keeps the two logos on one line within a phone-width banner instead of pushing the page sideways */
+@media(max-width:520px){
+  .partner-banner-logos{ gap:12px; }
+  .partner-banner-logos img{ height:30px; max-width:120px; }
+}
 
 /* ---------- embedded partner site ---------- */
 .site-iframe-wrap{
@@ -441,6 +446,17 @@ section{ padding:76px 0; }
    lines up with the same point on the page&mdash;just under the phone number&mdash;at any screen size. */
 .site-iframe-wrap.crop-embed-fixedwidth{ overflow:hidden; height:850px; }
 .site-iframe-wrap.crop-embed-fixedwidth iframe{ display:block; border:0; transform-origin:top left; }
+
+/* Damotech puts contact buttons, a phone number, and a chat widget throughout its pages, so only a
+   contact-free slice of the page is shown. site.js renders the iframe at a fixed reference width
+   and a height taller than the whole page (so it never scrolls internally and the fixed header and
+   chat bubble stay pinned outside the slice), scales it to fit, and clips it to the slice between
+   data-*-top and data-*-bottom. The wrapper itself scrolls through the slice like the other embeds;
+   the iframe is inert, so visitors can't click through to Damotech's contact pages. */
+.site-iframe-wrap.crop-embed-slice{ max-height:1100px; overflow-x:hidden; overflow-y:auto; }
+@media(max-width:720px){ .site-iframe-wrap.crop-embed-slice{ max-height:760px; } }
+.crop-embed-slice-frame{ overflow:hidden; }
+.crop-embed-slice iframe{ display:block; border:0; transform-origin:top left; pointer-events:none; }
 
 /* ---------- process ---------- */
 .process-step{ padding:30px 26px; background:var(--white); border:1px solid var(--line); height:100%; }

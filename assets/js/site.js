@@ -199,4 +199,33 @@ document.addEventListener('DOMContentLoaded', function () {
     apply();
     window.addEventListener('resize', apply);
   });
+
+  // Shows only the slice of an embedded page between data-*-top and data-*-bottom (measured on the
+  // partner's page at data-*-width). The iframe is rendered taller than the partner's whole page so
+  // it never scrolls on its own, then scaled to the wrapper and shifted up so the slice starts at the
+  // top of the frame; the frame clips everything above and below it.
+  document.querySelectorAll('.crop-embed-slice').forEach(function (wrap) {
+    var frame = wrap.querySelector('.crop-embed-slice-frame');
+    var iframe = wrap.querySelector('iframe');
+    if (!frame || !iframe) return;
+
+    function num(mode, key, fallback) {
+      return parseFloat(wrap.getAttribute('data-' + mode + '-' + key)) || fallback;
+    }
+
+    function apply() {
+      var mode = window.matchMedia('(max-width:720px)').matches ? 'mobile' : 'desktop';
+      var width = num(mode, 'width', 1152);
+      var top = num(mode, 'top', 0);
+      var bottom = num(mode, 'bottom', 1100);
+      var scale = frame.clientWidth / width;
+      iframe.style.width = width + 'px';
+      iframe.style.height = num(mode, 'render-height', bottom + 2000) + 'px';
+      iframe.style.transform = 'scale(' + scale + ')';
+      iframe.style.marginTop = (-top * scale) + 'px';
+      frame.style.height = ((bottom - top) * scale) + 'px';
+    }
+    apply();
+    window.addEventListener('resize', apply);
+  });
 });
